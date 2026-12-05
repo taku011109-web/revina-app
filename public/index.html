@@ -1099,6 +1099,7 @@ function buildTemplates(team) {
       m1: `{名前}さま\nはじめまして。\n\nPERSONALGYM ReViNaの${t}と申します。\n\nこの度はお問い合わせ頂き、誠にありがとうございます。\n\nまた早速ですが無料体験&カウンセリングの日時について\n\n{候補①}\n{候補②}\n{候補③}\n{候補④}\n{候補⑤}\n\n上記日程でご都合いかがでしょうか？\n\n※所要時間60〜75分ほど\n\nその他でご希望の時間がございましたら、３つほどいただけるとスムーズにご予約できます。\n\nご返信お待ちしております🙇‍♂️\n\nPERSONALGYM ReViNa\n${t}`,
       m_adj: `{名前}さま\n\nご返信ありがとうございます！\n\nご都合が合わず申し訳ございません。\n改めて以下の日程はいかがでしょうか？\n\n{候補①}\n{候補②}\n{候補③}\n{候補④}\n{候補⑤}\n\n※所要時間60〜75分ほど\n\nご返信お待ちしております🙇‍♂️\n\nPERSONALGYM ReViNa\n${t}`,
       m3: `ご返信ありがとうございます！\n\n当日の詳細をお送りいたしますのでご確認ください。\n\n【日時】\n{日時}\n※完全予約制ですので、\nお時間丁度を目安にお越しください。\n\n\n【持ち物】\n・トレーニングウェア（更衣室あり）\n・タオル\n・シューズ（任意）\n※ウォーターサーバーがございます。\n\n【経路案内】\n${gym}\n\n${addr}\n${map}\n\n【駐車場】\nレビナ専用の駐車場はございません。\nお近くのコインパーキングにお止めください。\n料金に関しては、レシートをLINEに送っていただけますとご指定の口座にお振込いたします！\n\n【担当者】\n${t}\n\n経路など当日のご連絡がございましたら、以下におかけください。\n${tel}\n\nご不明点がございましたらお気軽にお聞きくださいませ。\n\n当日はよろしくお願いいたします。`,
+      m4: `当日スムーズにご案内させていただくため、事前にいくつか簡単なご質問をさせていただければと思います！\n\n具体的にご提案できればと思っておりますので、差し支えない範囲で大丈夫です！\n\nーーー\n\n①ご年齢：\n②ご職業：\n③身長・現在の体重：\n④通う際のご希望頻度（週1回・週2回など）：\n⑤今回相談したい内容や不安な点：\n例）・◯ヶ月で◯kgほどダイエットしたい・姿勢改善や肩こりを良くしたい・運動を習慣化したい・運動経験ゼロでも大丈夫か不安 など\n\nーーー\n\nお手数ですが、ご返信いただけますと幸いです！\n当日お会いできることを楽しみにしております😊\n\nよろしくお願い致します！\n\nPERSONALGYM ReViNa\n${t}`,
       m5: `{名前}様\n\nお世話になっております。\nPERSONALGYM ReViNaの${t}です。\n\nご予約いただいた無料カウンセリング/体験カウンセリングの前日となりましたのでお知らせ致します！\n\n【日時】\n{日時}\n※完全予約制ですので、\nお時間丁度を目安にお越しください。\n\n【持ち物】\n・トレーニングウェア（更衣室あり）\n・タオル\n・シューズ（任意）\n※ウォーターサーバーがございます。\n\n【経路案内】\n${gym}\n\n${addr}\n${map}\n\n【駐車場】\nレビナ専用の駐車場はございません。\nお近くのコインパーキングにお止めください。\n料金に関しては、レシートをLINEに送っていただけますとご指定の口座にお振込いたします！\n\n【担当者】\n${t}\n\n経路など当日のご連絡がございましたら、以下におかけください。\n${tel}\n\nご不明点がございましたらお気軽にお聞きくださいませ。\n\n当日はよろしくお願いいたします。`,
     },
     contract: {
@@ -1157,13 +1158,19 @@ function renderFlow() {
         <div class="step-head"><div class="step-badge">1</div><div class="step-info"><div class="step-title">日程確定メッセージ</div><div class="step-desc">当日詳細の送付</div></div></div>
         <div class="msg-wrap"><div class="msg-bubble" id="m3"></div><button class="copy-btn" onclick="copyMsg('m3')">📋 コピーする</button></div>
       </div>
-      <div class="divider-label">STEP 2 — 前日リマインド</div>
+      <div class="divider-label">STEP 2 — 事前ヒアリング</div>
       <div class="step-card">
-        <div class="step-head"><div class="step-badge">2</div><div class="step-info"><div class="step-title">前日リマインド</div><div class="step-desc">カウンセリング前日に送信</div></div></div>
+        <div class="step-head"><div class="step-badge">2</div><div class="step-info"><div class="step-title">事前ヒアリングメッセージ</div><div class="step-desc">カウンセリング前に送信</div></div></div>
+        <div class="msg-wrap"><div class="msg-bubble" id="m4"></div><button class="copy-btn" onclick="copyMsg('m4')">📋 コピーする</button></div>
+      </div>
+      <div class="divider-label">STEP 3 — 前日リマインド</div>
+      <div class="step-card">
+        <div class="step-head"><div class="step-badge">3</div><div class="step-info"><div class="step-title">前日リマインド</div><div class="step-desc">カウンセリング前日に送信</div></div></div>
         <div class="msg-wrap"><div class="msg-bubble" id="m5"></div><button class="copy-btn" onclick="copyMsg('m5')">📋 コピーする</button></div>
       </div>
     </div>`;
   renderBubble(document.getElementById('m3'), tmpls.inquiry.m3, team);
+  renderBubble(document.getElementById('m4'), tmpls.inquiry.m4, team);
   renderBubble(document.getElementById('m5'), tmpls.inquiry.m5, team);
 }
 
@@ -1171,7 +1178,7 @@ function renderAll() {
   if (!currentTeam) return;
   const team = currentTeam;
   const tmpls = buildTemplates(team);
-  [['m3', tmpls.inquiry.m3], ['m5', tmpls.inquiry.m5]].forEach(([id, tmpl]) => {
+  [['m3', tmpls.inquiry.m3], ['m4', tmpls.inquiry.m4], ['m5', tmpls.inquiry.m5]].forEach(([id, tmpl]) => {
     const el = document.getElementById(id);
     if (el) renderBubble(el, tmpl, team);
   });
